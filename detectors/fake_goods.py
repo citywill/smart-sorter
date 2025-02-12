@@ -25,7 +25,7 @@ class FakeGoodsDetector:
             model_name: Ollama模型名称，如果不指定则从环境变量获取
         """
         # 从环境变量获取配置
-        self.api_base = os.getenv("OLLAMA_API_BASE", "http://localhost:11434/v1")
+        self.api_base = os.getenv("OLLAMA_API_BASE", "http://localhost:11434/v1")+"/v1"
         self.model_name = model_name or os.getenv("OLLAMA_MODEL_NAME", "llama2")
         
         # 配置openai客户端

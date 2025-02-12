@@ -3,3 +3,4 @@ data/*
 venv/*
 output/*
 __pycache__
+prompts/*

@@ -46,8 +46,8 @@ def process_file(detector: FakeGoodsDetector, input_file: str):
                 # 添加原始内容
                 output_data = {
                     "time": report["time"],
-                    "origin": content,  # 添加原始内容
-                    "data": report["data"]
+                    "input": data,  # 添加原始内容
+                    "output": report["data"]
                 }
                 
                 # 构建输出文件名
@@ -69,12 +69,16 @@ def main():
     detector = FakeGoodsDetector()
     
     # 获取data目录下的所有txt文件
-    data_dir = "data"
-    for root, _, files in os.walk(data_dir):
-        for file in files:
-            if file.endswith('.txt'):
-                input_file = os.path.join(root, file)
-                process_file(detector, input_file)
+    # data_dir = "data"
+    # for root, _, files in os.walk(data_dir):
+    #     for file in files:
+    #         if file.endswith('.txt'):
+    #             input_file = os.path.join(root, file)
+    #             process_file(detector, input_file)
+
+    # 筛查特定文件下的数据
+    input_file = "data/data_odl_complaintsReport_20250211160827/data_odl_complaintsReport_002.txt"
+    process_file(detector, input_file)
 
 if __name__ == "__main__":
     main()
