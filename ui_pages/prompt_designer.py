@@ -1,7 +1,20 @@
 import streamlit as st
 import os
 import json
+import glob
 from prompt_generator import PromptGenerator
+
+def check_category_exists(category_name):
+    """检查分类名称是否已存在"""
+    prompts_dir = "prompts"
+    if not os.path.exists(prompts_dir):
+        return False
+    
+    existing_categories = [
+        os.path.basename(d) for d in glob.glob(os.path.join(prompts_dir, "*"))
+        if os.path.isdir(d)
+    ]
+    return category_name in existing_categories
 
 def show():
     st.header("提示词设计器")
@@ -97,7 +110,16 @@ def show():
             st.error(f"生成提示词时发生错误：{str(e)}")
     
     # 处理提示词创建表单提交
-    if submit_prompt and category_name:
+    if submit_prompt:
+        if not category_name:
+            st.error("请输入分类名称")
+            return
+            
+        # 检查分类名称是否已存在
+        if check_category_exists(category_name):
+            st.error(f"分类名称 '{category_name}' 已存在，请使用其他名称")
+            return
+            
         try:
             # 创建prompts目录（如果不存在）
             prompts_dir = os.path.join("prompts", category_name)
@@ -113,6 +135,13 @@ def show():
             
             st.success(f"提示词已保存到 prompts/{category_name} 目录！")
             
+            # 清空会话状态中的值
+            st.session_state['category_name'] = ''
+            st.session_state['classification_prompt'] = ''
+            st.session_state['detection_prompt'] = ''
+            
+            # 重新加载页面以清空表单
+            st.rerun()
+            
         except Exception as e:
             st.error(f"保存提示词时发生错误：{str(e)}")
-
