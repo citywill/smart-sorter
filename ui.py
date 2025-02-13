@@ -1,6 +1,6 @@
 import streamlit as st
 from prompt_generator import PromptGenerator
-from ui_pages import prompt_manager, prompt_designer, clue_detector, instructions
+from ui_pages import prompt_manager, prompt_designer, clue_detector, api
 
 st.set_page_config(
     page_title="智能线索筛查系统",
@@ -26,7 +26,7 @@ st.sidebar.markdown("# 智能线索筛查系统")
 # 侧边栏导航
 page = st.sidebar.radio(
     "功能导航",
-    ["首页","提示词管理器", "提示词设计器", "线索筛查器", "使用说明"]
+    ["首页", "线索筛查器","提示词管理器", "提示词设计器", "API接口文档"]
 )
 
 # 根据选择显示不同页面
@@ -36,8 +36,8 @@ elif page == "提示词设计器":
     prompt_designer.show()
 elif page == "线索筛查器":
     clue_detector.show()
-elif page == "使用说明":
-    instructions.show()
+elif page == "API接口文档":
+    api.show()
 else:  # 首页
     st.markdown("""
 ## 系统介绍

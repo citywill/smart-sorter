@@ -46,16 +46,14 @@ def classify_content(content):
         }, ensure_ascii=False)
     
     # 构造系统提示词
-    system_prompt = """你是一个专业的文本分类器。你的任务是根据给定的分类规则，对输入的文本内容进行分类。
+    system_prompt = f"""你是一个专业的文本分类器。你的任务是根据给定的分类规则，对输入的文本内容进行分类。
 你需要仔细分析每个分类的规则，并判断输入文本是否符合这些规则。
-你的回答必须是JSON格式，包含所有匹配的分类及其匹配理由。如果完全不匹配任何分类，返回空列表。"""
+你的回答必须是JSON格式，包含所有匹配的分类及其匹配理由。如果完全不匹配任何分类，返回空列表。
 
-    # 构造用户提示词
-    user_prompt = f"""分类规则如下：
+分类规则如下：
 {json.dumps(classifiers, ensure_ascii=False, indent=2)}
 
-待分类文本：
-{content}
+分类结果必须包含在以上列表中。
 
 请分析上述文本是否属于某个或多个分类，并按照以下格式返回结果：
 {{
@@ -80,7 +78,7 @@ def classify_content(content):
         chat = LLMChat()
         
         # 调用大模型进行分类
-        response = chat.chat(system_prompt, user_prompt, json_output=True)
+        response = chat.chat(system_prompt, content, json_output=True)
         
         # 返回分类结果
         return response

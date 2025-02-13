@@ -2,9 +2,9 @@ import streamlit as st
 import os
 
 def show():
-    st.header("使用说明")
+    st.header("API接口文档")
     
-    readme_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "instructions.md")
+    readme_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "api.md")
     
     try:
         with open(readme_path, "r", encoding="utf-8") as f:
@@ -12,4 +12,4 @@ def show():
             st.markdown(readme_content)
 
     except Exception as e:
-        st.error(f"读取使用说明文件时发生错误：{str(e)}")
+        st.error(f"读取API接口文档时发生错误：{str(e)}")

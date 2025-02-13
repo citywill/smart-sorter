@@ -5,7 +5,7 @@ import glob
 def load_prompt_content(prompt_dir):
     """加载提示词内容"""
     classifier_path = os.path.join(prompt_dir, "classifier.txt")
-    detector_path = os.path.join(prompt_dir, "detector.txt")
+    detector_path = os.path.join(prompt_dir, "entity_extraction.txt")
     
     classifier_content = ""
     detector_content = ""
@@ -25,7 +25,7 @@ def save_prompt_content(prompt_dir, classifier_content, detector_content):
     os.makedirs(prompt_dir, exist_ok=True)
     
     classifier_path = os.path.join(prompt_dir, "classifier.txt")
-    detector_path = os.path.join(prompt_dir, "detector.txt")
+    detector_path = os.path.join(prompt_dir, "entity_extraction.txt")
     
     with open(classifier_path, "w", encoding="utf-8") as f:
         f.write(classifier_content)
@@ -78,7 +78,7 @@ def show():
                 )
                 
                 new_detector = st.text_area(
-                    "检测提示词",
+                    "实体抽取提示词",
                     value=detector_content,
                     height=200,
                     help="用于检测文本中相关线索的提示词"

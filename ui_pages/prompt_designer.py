@@ -74,9 +74,9 @@ def show():
                 help="用于判断文本是否属于该分类的提示词"
             )
             
-            detection_prompt = st.text_area(
-                "检测提示词",
-                value=st.session_state.get('detection_prompt', ''),
+            entity_extraction_prompt = st.text_area(
+                "实体提取提示词",
+                value=st.session_state.get('entity_extraction_prompt', ''),
                 height=200,
                 help="用于检测文本中相关线索的提示词"
             )
@@ -93,12 +93,12 @@ def show():
                 classification_result = json.loads(classification_result)
             
             # 生成检测提示词
-            detection_result = generator.generate_detection_prompt(user_input)
+            entity_extraction_result = generator.generate_entity_extraction_prompt(user_input)
             
             # 更新提示词创建表单的值
             st.session_state['category_name'] = classification_result.get('title', '')
             st.session_state['classification_prompt'] = classification_result.get('prompt', '')
-            st.session_state['detection_prompt'] = detection_result
+            st.session_state['entity_extraction_prompt'] = entity_extraction_result
             
             # 显示成功消息
             st.success("提示词生成成功！请在右侧表单中查看和编辑。")
@@ -130,15 +130,15 @@ def show():
                 f.write(classification_prompt)
             
             # 保存检测提示词
-            with open(os.path.join(prompts_dir, "detector.txt"), "w", encoding="utf-8") as f:
-                f.write(detection_prompt)
+            with open(os.path.join(prompts_dir, "entity_extraction.txt"), "w", encoding="utf-8") as f:
+                f.write(entity_extraction_prompt)
             
             st.success(f"提示词已保存到 prompts/{category_name} 目录！")
             
             # 清空会话状态中的值
             st.session_state['category_name'] = ''
             st.session_state['classification_prompt'] = ''
-            st.session_state['detection_prompt'] = ''
+            st.session_state['entity_extraction_prompt'] = ''
             
             # 重新加载页面以清空表单
             st.rerun()

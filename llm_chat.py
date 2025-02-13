@@ -32,6 +32,8 @@ class LLMChat:
         response = self.client.chat.completions.create(
             model=os.getenv("OLLAMA_MODEL_NAME"),
             messages=messages,
+            temperature=1, # 越大越保守，越小越创造
+            top_p=0.5, # 越大越保守，越小越创造
             response_format={"type": "json_object"} if json_output else None
         )
         
