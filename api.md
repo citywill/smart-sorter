@@ -4,9 +4,36 @@
 
 线索筛查系统API提供了文本分类和实体提取功能，帮助用户快速识别和分析文本中的关键信息。
 
-## API 端点
+## API 接口
 
-### 1. 文本分类检测
+
+### 1. 系统信息
+
+获取API系统的基本信息。
+
+- **URL**: `/`
+- **方法**: GET
+- **响应** (200):
+  ```json
+  {
+    "name": "线索筛查API",
+    "version": "1.0.0",
+    "endpoints": [
+      {
+        "path": "/classify",
+        "method": "POST",
+        "description": "对输入文本进行分类检测"
+      },
+      {
+        "path": "/detector",
+        "method": "POST",
+        "description": "对输入文本进行线索筛查"
+      }
+    ]
+  }
+  ```
+
+### 2. 文本分类检测
 
 对输入的文本内容进行分类检测，返回匹配的分类及其理由。
 
@@ -39,7 +66,7 @@
   }
   ```
 
-### 2. 线索内容筛查
+### 3. 线索内容筛查
 
 对输入的文本进行线索筛查，提取关键实体信息。
 
@@ -75,32 +102,6 @@
   ```json
   {
     "detail": "筛查过程中发生错误：错误详情"
-  }
-  ```
-
-### 3. 系统信息
-
-获取API系统的基本信息。
-
-- **URL**: `/`
-- **方法**: GET
-- **响应** (200):
-  ```json
-  {
-    "name": "线索筛查API",
-    "version": "1.0.0",
-    "endpoints": [
-      {
-        "path": "/classify",
-        "method": "POST",
-        "description": "对输入文本进行分类检测"
-      },
-      {
-        "path": "/detector",
-        "method": "POST",
-        "description": "对输入文本进行线索筛查"
-      }
-    ]
   }
   ```
 
@@ -260,7 +261,7 @@
 import requests
 
 # API基础URL
-base_url = "http://localhost:8000"
+base_url = "http://localhost:8080"
 
 # 示例文本
 text = """
@@ -309,5 +310,5 @@ curl -X POST "http://localhost:8000/detector" \
 
 启动API服务器后，可以访问以下地址查看交互式API文档：
 
-- Swagger UI：`http://localhost:8000/docs`
-- ReDoc：`http://localhost:8000/redoc`
+- Swagger UI：`http://localhost:8080/docs`
+- ReDoc：`http://localhost:8080/redoc`
