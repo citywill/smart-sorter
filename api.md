@@ -104,6 +104,154 @@
   }
   ```
 
+### 4. 提示词管理
+
+#### 4.1 获取提示词列表
+
+获取系统中所有已配置的提示词列表。
+
+- **URL**: `/prompts`
+- **方法**: GET
+- **成功响应** (200):
+  ```json
+  [
+    {
+      "name": "consumer_rights",
+      "classification_prompt": "识别文本中的消费维权相关内容",
+      "entity_extraction_prompt": "提取文本中的地点、商品、价格等信息"
+    }
+  ]
+  ```
+
+- **错误响应** (500):
+  ```json
+  {
+    "detail": "获取提示词列表失败：错误详情"
+  }
+  ```
+
+#### 4.2 创建提示词
+
+创建一个新的提示词配置。
+
+- **URL**: `/prompts`
+- **方法**: POST
+- **请求体**:
+  ```json
+  {
+    "name": "consumer_rights",
+    "classification_prompt": "识别文本中的消费维权相关内容",
+    "entity_extraction_prompt": "提取文本中的地点、商品、价格等信息"
+  }
+  ```
+  - `name`: 字符串，提示词的唯一标识名称，1-50字符
+  - `classification_prompt`: 字符串，用于文本分类的提示词
+  - `entity_extraction_prompt`: 字符串，用于实体信息提取的提示词
+
+- **成功响应** (200):
+  ```json
+  {
+    "name": "consumer_rights",
+    "classification_prompt": "识别文本中的消费维权相关内容",
+    "entity_extraction_prompt": "提取文本中的地点、商品、价格等信息"
+  }
+  ```
+
+- **错误响应** (400):
+  ```json
+  {
+    "detail": "提示词 'consumer_rights' 已存在"
+  }
+  ```
+
+- **错误响应** (500):
+  ```json
+  {
+    "detail": "创建提示词失败：错误详情"
+  }
+  ```
+
+#### 4.3 更新提示词
+
+更新指定名称的提示词配置。
+
+- **URL**: `/prompts/{name}`
+- **方法**: PUT
+- **路径参数**:
+  - `name`: 提示词名称
+
+- **请求体**:
+  ```json
+  {
+    "name": "consumer_rights",
+    "classification_prompt": "识别文本中的消费维权相关内容",
+    "entity_extraction_prompt": "提取文本中的地点、商品、价格等信息"
+  }
+  ```
+  - `name`: 字符串，必须与路径参数name相同
+  - `classification_prompt`: 字符串，用于文本分类的提示词
+  - `entity_extraction_prompt`: 字符串，用于实体信息提取的提示词
+
+- **成功响应** (200):
+  ```json
+  {
+    "name": "consumer_rights",
+    "classification_prompt": "识别文本中的消费维权相关内容",
+    "entity_extraction_prompt": "提取文本中的地点、商品、价格等信息"
+  }
+  ```
+
+- **错误响应** (400):
+  ```json
+  {
+    "detail": "路径参数name与请求体中的name不匹配"
+  }
+  ```
+
+- **错误响应** (404):
+  ```json
+  {
+    "detail": "提示词 'consumer_rights' 不存在"
+  }
+  ```
+
+- **错误响应** (500):
+  ```json
+  {
+    "detail": "更新提示词失败：错误详情"
+  }
+  ```
+
+#### 4.4 删除提示词
+
+删除指定名称的提示词配置。
+
+- **URL**: `/prompts/{name}`
+- **方法**: DELETE
+- **路径参数**:
+  - `name`: 提示词名称
+
+- **成功响应** (200):
+  ```json
+  {
+    "message": "提示词 'consumer_rights' 已成功删除"
+  }
+  ```
+
+- **错误响应** (404):
+  ```json
+  {
+    "detail": "提示词 'consumer_rights' 不存在"
+  }
+  ```
+
+- **错误响应** (500):
+  ```json
+  {
+    "detail": "删除提示词失败：错误详情"
+  }
+  ```
+
 ## 使用示例
 
 ### Python 示例代码

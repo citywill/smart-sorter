@@ -72,11 +72,10 @@ streamlit run ui.py
 
 启动智能筛查API程序：
 ```bash
-uvicorn api:app --reload
+uvicorn api:app --reload --port 9000
 ```
 
-地址:
+地址：
 
 - 智能筛查管理系统：http://localhost:8501
-- 智能筛查API程序：http://localhost:8000
-
+- 智能筛查API程序：http://localhost:9000

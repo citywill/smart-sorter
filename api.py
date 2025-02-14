@@ -4,6 +4,7 @@ from typing import Optional, List, Dict, Any
 import json
 from classifier import classify_content
 from detector import detect_content
+from prompt_management import read_prompts, create_prompt, update_prompt, delete_prompt
 
 # 创建FastAPI应用
 app = FastAPI(
@@ -94,6 +95,37 @@ class ErrorResponse(BaseModel):
         description="描述发生的错误信息"
     )
 
+class PromptInput(BaseModel):
+    """提示词输入模型"""
+    name: str = Field(
+        ...,
+        title="提示词名称",
+        description="提示词的唯一标识名称",
+        min_length=1,
+        max_length=50,
+        example="consumer_rights"
+    )
+    classification_prompt: str = Field(
+        ...,
+        title="分类提示词",
+        description="用于文本分类的提示词",
+        min_length=1,
+        example="识别文本中的消费维权相关内容"
+    )
+    entity_extraction_prompt: str = Field(
+        ...,
+        title="实体提取提示词",
+        description="用于实体信息提取的提示词",
+        min_length=1,
+        example="提取文本中的地点、商品、价格等信息"
+    )
+
+class PromptResponse(BaseModel):
+    """提示词响应模型"""
+    name: str = Field(..., title="提示词名称")
+    classification_prompt: str = Field(..., title="分类提示词")
+    entity_extraction_prompt: str = Field(..., title="实体提取提示词")
+
 @app.post(
     "/classify",
     response_model=ClassifyResponse,
@@ -178,3 +210,82 @@ async def root():
             }
         ]
     }
+
+@app.get(
+    "/prompts",
+    response_model=List[PromptResponse],
+    responses={500: {"model": ErrorResponse}},
+    tags=["提示词管理"],
+    summary="获取所有提示词",
+    description="获取系统中所有已配置的提示词列表"
+)
+async def list_prompts():
+    """获取所有提示词列表"""
+    try:
+        prompts = read_prompts()
+        return prompts
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"获取提示词列表失败：{str(e)}")
+
+@app.post(
+    "/prompts",
+    response_model=PromptResponse,
+    responses={400: {"model": ErrorResponse}, 500: {"model": ErrorResponse}},
+    tags=["提示词管理"],
+    summary="创建新提示词",
+    description="创建一个新的提示词配置"
+)
+async def create_prompt_api(prompt: PromptInput):
+    """创建新的提示词"""
+    try:
+        create_prompt(prompt.name, prompt.classification_prompt, prompt.entity_extraction_prompt)
+        return {
+            "name": prompt.name,
+            "classification_prompt": prompt.classification_prompt,
+            "entity_extraction_prompt": prompt.entity_extraction_prompt
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"创建提示词失败：{str(e)}")
+
+@app.put(
+    "/prompts/{name}",
+    response_model=PromptResponse,
+    responses={400: {"model": ErrorResponse}, 404: {"model": ErrorResponse}, 500: {"model": ErrorResponse}},
+    tags=["提示词管理"],
+    summary="更新提示词",
+    description="更新指定名称的提示词配置"
+)
+async def update_prompt_api(name: str, prompt: PromptInput):
+    """更新已存在的提示词"""
+    if name != prompt.name:
+        raise HTTPException(status_code=400, detail="路径参数name与请求体中的name不匹配")
+    try:
+        update_prompt(name, prompt.classification_prompt, prompt.entity_extraction_prompt)
+        return {
+            "name": name,
+            "classification_prompt": prompt.classification_prompt,
+            "entity_extraction_prompt": prompt.entity_extraction_prompt
+        }
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"更新提示词失败：{str(e)}")
+
+@app.delete(
+    "/prompts/{name}",
+    responses={404: {"model": ErrorResponse}, 500: {"model": ErrorResponse}},
+    tags=["提示词管理"],
+    summary="删除提示词",
+    description="删除指定名称的提示词配置"
+)
+async def delete_prompt_api(name: str):
+    """删除提示词"""
+    try:
+        delete_prompt(name)
+        return {"message": f"提示词 '{name}' 已成功删除"}
+    except ValueError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"删除提示词失败：{str(e)}")
