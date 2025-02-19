@@ -1,6 +1,7 @@
 import streamlit as st
 import os
 import glob
+from prompt_management import delete_prompt
 
 def load_prompt_content(prompt_dir):
     """加载提示词内容"""
@@ -85,6 +86,7 @@ def show():
                 )
                 
                 submit_button = st.form_submit_button("保存修改")
+                delete_button = st.form_submit_button("删除", icon="🗑️")
                 
                 if submit_button:
                     try:
@@ -92,5 +94,21 @@ def show():
                         st.success("提示词修改已保存！")
                     except Exception as e:
                         st.error(f"保存提示词时发生错误：{str(e)}")
+                        
+                if delete_button:
+                    try:
+                        confirm_delete(st.session_state['current_prompt'])
+                    except Exception as e:
+                        st.error(f"删除提示词时发生错误：{str(e)}")
         else:
             st.info("请从左侧列表选择要编辑的提示词。")
+
+@st.dialog("确定删除？")
+def confirm_delete(item):
+    st.write("提示词一旦删除将不可恢复！")
+    if st.button("确定删除"):
+        delete_prompt(item)
+        st.session_state.pop('current_prompt', None)  # 删除当前选中的提示词
+        st.rerun()  # 刷新页面
+    if st.button("取消"):
+        st.rerun()  # 刷新页面

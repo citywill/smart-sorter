@@ -136,12 +136,12 @@ def show():
             st.success(f"提示词已保存到 prompts/{category_name} 目录！")
             
             # 清空会话状态中的值
-            st.session_state['category_name'] = ''
-            st.session_state['classification_prompt'] = ''
-            st.session_state['entity_extraction_prompt'] = ''
+            # st.session_state['category_name'] = ''
+            # st.session_state['classification_prompt'] = ''
+            # st.session_state['entity_extraction_prompt'] = ''
             
-            # 重新加载页面以清空表单
-            st.rerun()
+            # # 重新加载页面以清空表单
+            # st.rerun()
             
         except Exception as e:
             st.error(f"保存提示词时发生错误：{str(e)}")
