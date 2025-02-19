@@ -4,7 +4,7 @@ from detector import detect_content
 
 def show():
     """显示线索筛查页面"""
-    st.header("线索筛查")
+    st.header("分类和实体抽取验证")
     
     # 创建两列布局
     col1, col2 = st.columns(2)
@@ -16,29 +16,28 @@ def show():
         with st.form("clue_input_form"):
             # 线索内容输入框
             clue_content = st.text_area(
-                "请输入线索内容",
+                "请输入文本",
                 height=300,
-                help="请输入要筛查的线索内容"
             )
             
             # 示例内容
             st.markdown("""
             **示例内容：**
-            ```
+            ```text
             投诉人反映，在北京市海淀区中关村大街123号的某电子产品商场购买了一部手机，价格5999元。使用一周后发现是假冒品牌产品，要求商家退款但遭到拒绝。经查，该商家已有多起类似假冒商品的投诉记录。
             ```
             """)
             
             # 提交按钮
-            submit_button = st.form_submit_button("开始筛查")
+            submit_button = st.form_submit_button("开始分析")
     
     with col2:
-        st.subheader("筛查结果")
+        st.subheader("分析结果")
         
         # 处理表单提交
         if submit_button:
             if not clue_content:
-                st.error("请输入线索内容")
+                st.error("请输入文本内容")
                 return
                 
             try:
@@ -86,7 +85,7 @@ def show():
                         st.markdown(f"```json\n{entities_json}\n```")
                 
             except Exception as e:
-                st.error(f"筛查过程中发生错误：{str(e)}")
+                st.error(f"分析过程中发生错误：{str(e)}")
         else:
             # 显示提示信息
-            st.info('请在左侧输入线索内容并点击"开始筛查"按钮')
+            st.info('请在左侧输入文本内容并点击"开始分析"按钮')
