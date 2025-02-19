@@ -17,7 +17,7 @@ if 'prompt_generator' not in st.session_state:
     st.session_state['prompt_generator'] = get_prompt_generator()
 
 # 主页面标题
-st.sidebar.title("智能分类及实体抽取系统")
+st.sidebar.write("<h1>智能分类及实体抽取系统</h1>", unsafe_allow_html=True)
 
 # 侧边栏导航
 page = st.sidebar.radio(
