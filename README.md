@@ -1,81 +1,99 @@
-# 智能线索筛查系统（AI Clue Sifting System）
+# Smart Sorter - 智能分类及实体识别系统
 
-## 介绍
+## 项目简介
 
-智能线索筛查系统是一套基于大模型的线索检测和关键实体识别系统，用于辅助办案人员判断文本内容是否符合线索筛查要求。
+Smart Sorter 是一个基于人工智能的文本分类和实体识别系统，主要用于自动化处理和分析文本内容。系统能够智能识别文本类型，并提取关键实体信息，特别适用于处理投诉、建议等各类文本数据。
 
-## 功能特性
+## 主要功能
 
-- 智能筛查管理系统
-  - 提示词设计器：辅助用户通过对话方式设计筛查提示词（包括分类检测和实体抽取提示词）。
-  - 线索筛查验证：根据规则库对线索进行分类和检测，并返回筛查结果。
-- 智能筛查API：
-  - 分类检测接口：输入线索，返回分类检测结果。
-  - 线索筛查接口：输入线索，返回分类检测结果以及关键实体抽取结果。
+- **文本智能分类**：自动识别文本类型（如消费维权、环境污染等）
+- **实体信息提取**：从文本中提取关键实体信息（如地点、时间、金额等）
+- **提示词管理**：支持自定义和管理分类及实体提取的提示词
+- **Web UI界面**：提供友好的用户操作界面
+- **RESTful API**：支持通过API接口进行服务调用
 
-## 系统架构
+## 技术架构
 
-### 筛查提示词开发和验证
+- **后端框架**：FastAPI
+- **前端框架**：Streamlit
+- **AI模型**：基于OpenAI API
+- **开发语言**：Python 3.x
 
-```mermaid
-graph LR
+## 系统要求
 
-设计筛查提示词 --> 输入线索 --> 查看筛查结果
-```
+- Python 3.x
+- OpenAI API密钥
 
-### 使用API进行线索筛查流程
-
-```mermaid
-graph LR
-
-subgraph 提示词库
-分类检测提示词[/分类检测提示词/]
-实体抽取提示词[/实体抽取提示词/]
-end
-
-subgraph 筛查器
-分类检测器 --> 实体抽取器[实体抽取器<br>根据分类检测结果抽取实体]
-end
-
-
-读取数据 ==> 筛查器 ==> 输出结果
-提示词库 -.-> 筛查器
-```
-
-## 安装部署
-
-### 依赖环境
-
-- Python 3.9+
-- Ollama或兼容api。模型建议使用Qwen2.5:14b或以上。
-
-### 安装
+## 依赖安装
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 配置
+主要依赖包括：
+- openai >= 1.0.0
+- python-dotenv >= 1.0.0
+- requests >= 2.31.0
+- streamlit >= 1.42.1
+- fastapi >= 0.109.0
+- uvicorn >= 0.27.0
+- pydantic >= 2.6.0
 
+## 环境配置
+
+1. 复制 `example.env` 文件并重命名为 `.env`
+2. 在 `.env` 文件中配置必要的环境变量：
+   - OPENAI_API_KEY：OpenAI API密钥
+   - 其他必要配置项
+
+## 使用说明
+
+### 启动服务
+
+1. 启动API服务：
 ```bash
-cp example.env .env
+uvicorn api:app --reload
 ```
 
-修改`.env`文件中的配置。
-
-### 运行
-
-启动智能筛查管理系统：
+2. 启动Web界面：
 ```bash
 streamlit run ui.py
 ```
 
-启动智能筛查API程序：
-```bash
-uvicorn api:app --reload --port 9000
+### API接口
+
+系统提供以下主要API接口：
+
+- `POST /classify`：文本分类接口
+- `POST /detect`：实体识别接口
+- `GET /prompts`：获取提示词列表
+- `POST /prompts`：创建新提示词
+- `PUT /prompts/{name}`：更新提示词
+- `DELETE /prompts/{name}`：删除提示词
+
+详细API文档请参考 `api.md`。
+
+## 项目结构
+
+```
+smart_sorter/
+├── api.py              # API接口实现
+├── classifier.py       # 文本分类模块
+├── detector.py         # 实体识别模块
+├── ui.py              # Web界面实现
+├── prompt_management.py # 提示词管理
+├── entities_extractor.py # 实体提取器
+├── process_file.py     # 文件处理
+├── llm_chat.py        # LLM对话实现
+├── ui_pages/          # UI页面组件
+├── prompts/           # 提示词配置
+├── assets/            # 静态资源
+└── data/              # 数据文件
 ```
 
-地址：
+## 注意事项
 
-- 智能筛查管理系统：http://localhost:8501
-- 智能筛查API程序：http://localhost:9000
+1. 请确保正确配置OpenAI API密钥
+2. API调用时注意遵循速率限制
+3. 文本内容长度限制为10000字符
+4. 建议在虚拟环境中运行项目
