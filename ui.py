@@ -8,6 +8,8 @@ st.set_page_config(
     layout="wide"
 )
 
+st.markdown('<style>.stAppToolbar { display: None; }</style>', unsafe_allow_html=True)
+
 # 初始化提示词生成器
 @st.cache_resource
 def get_prompt_generator():
